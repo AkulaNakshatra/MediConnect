@@ -16,7 +16,7 @@ app = Flask(__name__, instance_relative_config=True)
 CORS(
     app,
     resources={
-        r"/api/*": {
+        r"/api/.*": {
             "origins": [
                 "https://mediconnect-frontend-op28l2rt6-medi-connect12.vercel.app"
             ]
