@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Medicines | MediConnect</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✚</span>Medi<span>Connect</span></a><nav><a href="index.html">Home</a><a href="doctors.html">Doctors</a><a class="active" href="medicines.html">Medicines</a><a href="appointments.html">Appointments</a><a href="about.html">About</a></nav><div class="header-actions"><a class="btn btn-outline" href="login.html">Login</a><a class="btn btn-primary" href="signup.html">Sign up</a></div><button class="menu-toggle">☰</button></header>
+<main class="page-main"><div class="page-intro"><span class="eyebrow">MEDICINE DIRECTORY</span><h1>Find your medicines</h1><p>Search the catalogue and check the sample availability listed in this project.</p></div>
+<div class="notice">Demo catalogue only: availability and prices are sample data. Always follow a qualified healthcare professional's advice.</div>
+
+<section class="content-card prescription-panel">
+  <span class="eyebrow">PRESCRIPTION VERIFICATION</span>
+  <h2>Upload your prescription</h2>
+  <p>Attach a prescription issued by a qualified healthcare professional. In a real service, a registered pharmacist would review it before prescription-only medicines are dispensed.</p>
+  <div class="notice">This academic frontend does not interpret medical reports, diagnose conditions or recommend tablets. It only demonstrates a pending-review workflow.</div>
+  <form id="prescriptionDemoForm">
+    <label>Choose prescription (PDF, JPG or PNG; max 5 MB)
+      <input id="prescriptionFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+    </label>
+    <p id="filePreview" class="form-note">No file selected.</p>
+    <div class="form-row">
+      <button class="btn btn-primary" type="submit">Submit for pharmacist review</button>
+      <button class="btn btn-outline" id="clearPrescription" type="button">Clear file</button>
+    </div>
+    <p id="prescriptionStatus" class="message"></p>
+  </form>
+</section>
+
+<div class="toolbar"><input id="medicineSearch" type="search" placeholder="Search medicine..."><select id="medicineCategory"><option value="">All categories</option><option>Pain relief</option><option>Allergy</option><option>Wellness</option><option>Digestive health</option></select><a class="btn btn-outline" href="cart.html">View cart <span id="cartCount">0</span></a></div><div id="medicineGrid" class="medicine-grid"></div></main><footer><a class="brand" href="index.html">✚ Medi<span>Connect</span></a><small>© 2026 MediConnect. Academic project prototype.</small></footer></body></html>

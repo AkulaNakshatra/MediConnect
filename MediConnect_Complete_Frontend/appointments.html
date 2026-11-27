@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments | MediConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">✚</span>
+        Medi<span>Connect</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="medicines.html">Medicines</a>
+        <a class="active" href="appointments.html">Appointments</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="header-actions">
+        <a class="btn btn-outline" href="login.html">Login</a>
+        <a class="btn btn-primary" href="signup.html">Sign up</a>
+    </div>
+
+    <button class="menu-toggle">☰</button>
+</header>
+
+<main class="page-main narrow">
+
+    <div class="page-intro">
+        <span class="eyebrow">PLAN YOUR VISIT</span>
+        <h1>Book an appointment</h1>
+        <p>Choose a doctor, date and preferred time.</p>
+    </div>
+
+    <!-- APPOINTMENT BOOKING FORM -->
+
+    <form id="appointmentForm" class="form-card">
+
+        <label>
+            Full name
+            <input
+                type="text"
+                name="name"
+                id="patientName"
+                required
+                placeholder="Enter your name"
+            >
+        </label>
+
+        <label>
+            Email address
+            <input
+                type="email"
+                name="email"
+                id="patientEmail"
+                required
+                placeholder="you@example.com"
+            >
+        </label>
+
+        <label>
+            Phone Number
+            <input
+                type="tel"
+                name="phone"
+                id="patientPhone"
+                placeholder="Phone number"
+                readonly
+            >
+        </label>
+
+
+        <label>
+            Choose doctor
+
+            <select name="doctor" id="appointmentDoctor" required>
+                <option value="">Loading doctors...</option>
+            </select>
+        </label>
+
+        <div class="form-row">
+
+            <label>
+                Preferred date
+                <input
+                    type="date"
+                    name="date"
+                    id="appointmentDate"
+                    required
+                >
+            </label>
+
+            <label>
+                Preferred time
+
+                <select name="time" required>
+                    <option value="">Select time</option>
+                    <option>09:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>02:00 PM</option>
+                    <option>03:00 PM</option>
+                    <option>04:00 PM</option>
+                </select>
+            </label>
+
+        </div>
+
+        <label>
+            Reason for visit
+            <textarea
+                name="reason"
+                rows="3"
+                placeholder="Briefly describe your concern (optional)"
+            ></textarea>
+        </label>
+
+        <button class="btn btn-primary btn-large" type="submit">
+            Confirm appointment request
+        </button>
+
+        <p class="form-note">
+            Login is required. Appointment requests are saved
+            in your MediConnect account.
+        </p>
+
+    </form>
+
+    <!-- APPOINTMENT HISTORY -->
+
+    <section class="section">
+
+        <h2>Your appointment requests</h2>
+
+        <div id="appointmentList" class="appointment-list">
+            <p>Loading your appointments...</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <a class="brand" href="index.html">
+        ✚ Medi<span>Connect</span>
+    </a>
+
+    <small>
+        © 2026 MediConnect. Academic project prototype.
+    </small>
+</footer>
+
+</body>
+</html>

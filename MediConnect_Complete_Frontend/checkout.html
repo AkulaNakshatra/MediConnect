@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | MediConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">✚ Medi<span>Connect</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="header-actions">
+        <a class="btn btn-outline" href="cart.html">Back to cart</a>
+    </div>
+
+    <button class="menu-toggle">☰</button>
+</header>
+
+<main class="page-main">
+
+    <div class="page-intro">
+        <span class="eyebrow">CHECKOUT</span>
+        <h1>Delivery & payment</h1>
+        <p>Enter a delivery address and choose a demonstration payment option.</p>
+    </div>
+
+    <div class="checkout-grid">
+
+        <form id="checkoutForm" class="form-card">
+
+            <h2>Delivery address</h2>
+
+            <label>
+                Recipient name
+                <input name="recipient" required maxlength="80" placeholder="Full name">
+            </label>
+
+            <label>
+                Mobile number
+                <input name="phone" type="tel" required pattern="[0-9+() -]{8,}" placeholder="Phone number">
+            </label>
+
+            <label>
+                Full address
+                <textarea name="address" rows="3" required placeholder="House number, street, area"></textarea>
+            </label>
+
+            <label>
+                Landmark (optional)
+                <input name="landmark" placeholder="Nearby landmark">
+            </label>
+
+            <div class="form-row">
+                <label>
+                    City
+                    <input name="city" required>
+                </label>
+
+                <label>
+                    PIN code
+                    <input name="pin" required pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN">
+                </label>
+            </div>
+
+            <h2>Payment method</h2>
+
+            <label class="radio-option">
+                <input type="radio" name="payment" value="Cash on Delivery (demo)" checked>
+                <span>
+                    <b>Cash on Delivery</b><br>
+                    <small>Demo selection only.</small>
+                </span>
+            </label>
+
+            <label class="radio-option">
+                <input type="radio" name="payment" value="UPI (demo)">
+                <span>
+                    <b>UPI payment</b><br>
+                    <small>Simulated confirmation only. No money is collected.</small>
+                </span>
+            </label>
+
+            <div class="notice">
+                Do not enter card details, UPI PINs, banking passwords or other payment credentials.
+                No payment gateway is connected.
+            </div>
+
+            <button class="btn btn-primary btn-large" type="submit">
+                Place demo order
+            </button>
+
+        </form>
+
+        <aside class="checkout-summary">
+
+            <h2>Order summary</h2>
+
+            <div id="checkoutItems"></div>
+
+            <div class="summary-line">
+                <span>Delivery</span>
+                <b>Free (demo)</b>
+            </div>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <b id="checkoutSubtotal">₹0.00</b>
+            </div>
+
+            <div class="summary-line total">
+                <span>Total</span>
+                <strong id="checkoutTotal">₹0.00</strong>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <p class="form-note" style="margin-top:18px">
+        Academic project demonstration. No real payment is processed
+        and no medicines are dispatched.
+    </p>
+
+</main>
+
+<footer>
+    <a class="brand" href="index.html">✚ Medi<span>Connect</span></a>
+    <small>Academic project prototype.</small>
+</footer>
+
+</body>
+</html>

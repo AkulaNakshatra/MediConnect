@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MediConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+
+    <style>
+        .admin-welcome {
+            margin: 35px 0;
+        }
+
+        .admin-welcome h1 {
+            margin-bottom: 8px;
+        }
+
+        .admin-menu {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin: 30px 0;
+        }
+
+        .admin-tile {
+            border: 1px solid #e1eaf2;
+            border-radius: 16px;
+            padding: 28px;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s ease;
+            min-height: 165px;
+            font: inherit;
+            color: #17324d;
+        }
+
+        .admin-tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(30, 80, 120, 0.12);
+            border-color: #7bb9e8;
+        }
+
+        .admin-tile .tile-icon {
+            font-size: 30px;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .admin-tile h2 {
+            font-size: 20px;
+            margin: 0 0 8px;
+        }
+
+        .admin-tile p {
+            color: #718096;
+            margin: 0 0 15px;
+            font-size: 14px;
+        }
+
+        .tile-link {
+            color: #1675c5;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .admin-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-back {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .admin-menu {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">✚</span>Medi<span>Connect</span>
+    </a>
+    <button class="btn btn-primary" id="adminLogout">Logout</button>
+</header>
+
+<main class="container">
+
+    <div id="adminHome">
+        <div class="admin-welcome">
+            <span class="eyebrow">ADMIN PANEL</span>
+            <h1>Welcome, Admin!</h1>
+            <p>Manage your healthcare platform from one place.</p>
+        </div>
+
+        <div class="admin-menu">
+
+            <button class="admin-tile" onclick="showAdminSection('appointments')">
+                <span class="tile-icon">📅</span>
+                <h2>Appointments</h2>
+                <p>View and manage patient appointments.</p>
+                <span class="tile-link">Manage Appointments →</span>
+            </button>
+
+            <button class="admin-tile" onclick="showAdminSection('prescriptions')">
+                <span class="tile-icon">📋</span>
+                <h2>Prescription Verification</h2>
+                <p>Review and verify patient prescriptions.</p>
+                <span class="tile-link">Review Prescriptions →</span>
+            </button>
+
+            <button class="admin-tile" onclick="showAdminSection('medicines')">
+                <span class="tile-icon">💊</span>
+                <h2>Medicine Management</h2>
+                <p>Manage medicines, prices and stock.</p>
+                <span class="tile-link">Manage Medicines →</span>
+            </button>
+
+            <button class="admin-tile" onclick="showAdminSection('orders')">
+                <span class="tile-icon">📦</span>
+                <h2>Order Management</h2>
+                <p>View and manage patient medicine orders.</p>
+                <span class="tile-link">Manage Orders →</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Appointments -->
+    <section class="admin-section" id="appointmentsSection">
+        <button class="btn btn-outline admin-back" onclick="showAdminHome()">← Back to Dashboard</button>
+        <h2>Appointment Management</h2>
+        <p>View and update patient appointments.</p>
+        <div id="adminAppointments">Loading appointments...</div>
+    </section>
+
+    <!-- Prescriptions -->
+    <section class="admin-section" id="prescriptionsSection">
+        <button class="btn btn-outline admin-back" onclick="showAdminHome()">← Back to Dashboard</button>
+        <h2>Prescription Verification</h2>
+        <p>Review uploaded prescriptions and update their status.</p>
+        <div id="adminPrescriptions">Loading prescriptions...</div>
+    </section>
+
+    <!-- Medicines -->
+    <section class="admin-section" id="medicinesSection">
+        <button class="btn btn-outline admin-back" onclick="showAdminHome()">← Back to Dashboard</button>
+        <h2>Medicine Management</h2>
+        <p>Manage medicine catalogue, prices and stock.</p>
+        <div class="content-card">
+    <h3>Add New Medicine</h3>
+
+    <form id="addMedicineForm">
+        <input type="text" id="medName" placeholder="Medicine Name" required>
+
+        <input type="text" id="medCategory" placeholder="Category">
+
+        <textarea id="medDescription" placeholder="Description"></textarea>
+
+        <input type="number" id="medPrice" placeholder="Price" min="0.01" step="0.01" required>
+
+        <input type="number" id="medStock" placeholder="Stock Quantity" min="0" required>
+
+        <label>
+            <input type="checkbox" id="medPrescription">
+            Prescription Required
+        </label>
+
+        <button type="submit" class="btn btn-primary">Add Medicine</button>
+    </form>
+
+    <p id="medicineMessage"></p>
+</div>
+
+<h3>Medicine Catalogue</h3>
+<div id="adminMedicines"></div>
+    </section>
+
+    <!-- Orders -->
+    <section class="admin-section" id="ordersSection">
+        <button class="btn btn-outline admin-back" onclick="showAdminHome()">← Back to Dashboard</button>
+        <h2>Order Management</h2>
+        <p>View and update medicine orders.</p>
+        <div id="adminOrders">
+    <p>Loading orders...</p>
+</div>
+    </section>
+
+</main>
+
+<script>
+function showAdminSection(section) {
+    document.getElementById("adminHome").style.display = "none";
+
+    document.querySelectorAll(".admin-section").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    document.getElementById(section + "Section").classList.add("active");
+}
+
+function showAdminHome() {
+    document.getElementById("adminHome").style.display = "block";
+
+    document.querySelectorAll(".admin-section").forEach(item => {
+        item.classList.remove("active");
+    });
+}
+</script>
+
+</body>
+</html>

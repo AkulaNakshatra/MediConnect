@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MediConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">✚</span>
+        Medi<span>Connect</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="header-actions">
+        <a class="btn btn-outline" href="profile.html">Profile</a>
+        <a class="btn btn-primary" href="dashboard.html">Dashboard</a>
+    </div>
+
+    <button class="menu-toggle">☰</button>
+</header>
+
+<main class="page-main narrow">
+
+    <div class="page-intro">
+        <span class="eyebrow">MY ACCOUNT</span>
+        <h1>My Profile</h1>
+        <p>View your personal account details.</p>
+    </div>
+
+    <section class="form-card">
+
+        <h2>Personal Information</h2>
+
+        <label>
+            Full Name
+            <input type="text" id="profileName" readonly>
+        </label>
+
+        <label>
+            Email Address
+            <input type="email" id="profileEmail" readonly>
+        </label>
+
+        <label>
+            Phone Number
+            <input type="text" id="profilePhone" readonly>
+        </label>
+
+        <p class="form-note" id="profileMessage"></p>
+
+        <button class="btn btn-primary" id="profileLogout">
+            Logout
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    <a class="brand" href="index.html">
+        ✚ Medi<span>Connect</span>
+    </a>
+    <small>© 2026 MediConnect. Academic project prototype.</small>
+</footer>
+
+</body>
+</html>

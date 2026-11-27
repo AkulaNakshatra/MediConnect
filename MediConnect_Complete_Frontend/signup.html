@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign up | MediConnect</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body class="auth-body">
+    <a class="brand auth-brand" href="index.html"
+      ><span class="brand-mark">✚</span>Medi<span>Connect</span></a
+    >
+    <main class="auth-card">
+      <a class="back-link" href="index.html">← Back to home</a
+      ><span class="eyebrow">JOIN MEDICONNECT</span>
+      <h1>Create your account</h1>
+      <p>Get started with connected healthcare.</p>
+      <form id="signupForm">
+        <label
+          >Full name<input
+            name="name"
+            required
+            placeholder="Your full name" /></label
+        ><label
+          >Email address<input
+            name="email"
+            type="email"
+            required
+            placeholder="you@example.com" /></label
+        ><label
+          >Phone number<input
+            name="phone"
+            type="tel"
+            required
+            pattern="[0-9+() -]{8,}"
+            placeholder="Your phone number" /></label
+        ><label
+          >Password<input
+            name="password"
+            type="password"
+            required
+            minlength="8"
+            placeholder="At least 6 characters" /></label
+        ><button class="btn btn-primary btn-large full" type="submit">
+          Create account
+        </button>
+        <p id="authMessage" class="message"></p>
+      </form>
+      <p class="auth-switch">
+        Already registered? <a href="login.html">Login</a>
+      </p>
+      <small class="form-note">
+      Your account is securely registered with MediConnect.
+      </small>
+    </main>
+  </body>
+</html>

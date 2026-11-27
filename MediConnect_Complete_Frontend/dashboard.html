@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | MediConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        ✚ Medi<span>Connect</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="medicines.html">Medicines</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="#profile">My Profile</a>
+    </nav>
+
+    <button class="btn btn-outline" onclick="logout()">
+        Logout
+    </button>
+</header>
+
+<main class="page-main">
+
+    <div class="page-intro">
+        <span class="eyebrow">PATIENT DASHBOARD</span>
+        <h1>Welcome, <span id="userName">Patient</span>!</h1>
+        <p>Manage your healthcare services from one place.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">♙</div>
+            <h3>Find Doctors</h3>
+            <p>Explore available specialists.</p>
+            <a class="btn btn-primary" href="doctors.html">Explore</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">▦</div>
+            <h3>Appointments</h3>
+            <p>Book and view your appointments.</p>
+            <a class="btn btn-primary" href="appointments.html">View</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">＋</div>
+            <h3>Medicines</h3>
+            <p>Search available medicines.</p>
+            <a class="btn btn-primary" href="medicines.html">Explore</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🛒</div>
+            <h3>My Cart</h3>
+            <p>View your selected medicines.</p>
+            <a class="btn btn-primary" href="cart.html">View Cart</a>
+        </div>
+
+    </div>
+
+    <!-- My Profile Section -->
+    <section class="content-card" id="profile">
+        <h2>My Profile</h2>
+
+        <p><strong>Full Name:</strong>
+            <span id="profileName"></span>
+        </p>
+
+        <p><strong>Email Address:</strong>
+            <span id="profileEmail"></span>
+        </p>
+
+        <p><strong>Phone Number:</strong>
+            <span id="profilePhone"></span>
+        </p>
+    </section>
+    <section class="content-card">
+    <h2>My Prescriptions</h2>
+    <p>Track the status of your uploaded prescriptions.</p>
+    <div id="myPrescriptions">
+        Loading prescriptions...
+    </div>
+    </section>
+
+    <section class="content-card dashboard-orders">
+        <h2>My medicine orders</h2>
+        <div id="orderList" class="order-list"></div>
+    </section>
+
+</main>
+
+<script>
+const user = JSON.parse(
+    sessionStorage.getItem("mc_current_user") || "null"
+);
+
+if (!user) {
+    window.location.href = "login.html";
+} else {
+    document.getElementById("userName").textContent =
+        user.name || "Patient";
+
+    document.getElementById("profileName").textContent =
+        user.name || "Not available";
+
+    document.getElementById("profileEmail").textContent =
+        user.email || "Not available";
+
+    document.getElementById("profilePhone").textContent =
+        user.phone || "Not available";
+}
+
+function logout() {
+    sessionStorage.removeItem("mc_current_user");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
