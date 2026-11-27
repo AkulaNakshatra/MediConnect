@@ -16,7 +16,8 @@ app = Flask(__name__, instance_relative_config=True)
 CORS(app, supports_credentials=True)
 
 # Create database folder
-os.makedirs(app.instance_path, exist_ok=True)
+if not os.environ.get("DATABASE_URL"):
+    os.makedirs(app.instance_path, exist_ok=True)
 # Prescription upload settings
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 app.config["UPLOAD_FOLDER"] = os.path.join(app.instance_path, "prescriptions")
