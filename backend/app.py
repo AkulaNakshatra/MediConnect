@@ -1,11 +1,13 @@
 import os
-from flask import Flask, jsonify, request, session, send_from_directory
+from flask import Flask, jsonify, request, session, send_from_directory, send_file
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 import uuid
 from datetime import datetime
 import json
+from supabase import create_client
+from io import BytesIO
 
 from database import db, User, Doctor, Appointment, Medicine, Order, Prescription, OrderItem, Payment
 
@@ -28,13 +30,32 @@ def allowed_file(filename):
         and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
     )
 
-# SQLite configuration
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///mediconnect.db"
+# Database configuration
+database_url = os.environ.get("DATABASE_URL")
+
+if database_url:
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace(
+            "postgres://", "postgresql://", 1
+        )
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///mediconnect.db"
+
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
 app.secret_key = os.environ.get(
     "SECRET_KEY",
     "mediconnect-development-secret"
 )
+# Supabase Storage connection
+supabase_url = os.environ.get("SUPABASE_URL")
+supabase_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+
+supabase = None
+
+if supabase_url and supabase_key:
+    supabase = create_client(supabase_url, supabase_key)
 
 # Connect database to Flask
 db.init_app(app)
@@ -329,11 +350,18 @@ def upload_prescription():
     if not allowed_file(file.filename):
         return jsonify({"error": "Only PDF, JPG, JPEG and PNG files are allowed"}), 400
 
+    if not supabase:
+        return jsonify({"error": "Storage is not configured"}), 500
+
     original_filename = secure_filename(file.filename)
     extension = original_filename.rsplit(".", 1)[1].lower()
     stored_filename = f"{uuid.uuid4().hex}.{extension}"
 
-    file.save(os.path.join(app.config["UPLOAD_FOLDER"], stored_filename))
+    supabase.storage.from_("prescriptions").upload(
+        path=stored_filename,
+        file=file.read(),
+        file_options={"content-type": file.mimetype}
+    )
 
     prescription = Prescription(
         user_id=session["user_id"],
@@ -467,12 +495,32 @@ def view_prescription_file(prescription_id):
     if not prescription:
         return jsonify({"error": "Prescription not found"}), 404
 
-    return send_from_directory(
-    app.config["UPLOAD_FOLDER"],
-    prescription.stored_filename,
-    mimetype="application/pdf" if prescription.stored_filename.lower().endswith(".pdf") else None,
-    as_attachment=False
-)
+    if not supabase:
+        return jsonify({"error": "Storage is not configured"}), 500
+
+    try:
+        file_data = supabase.storage.from_("prescriptions").download(
+            prescription.stored_filename
+        )
+
+        filename = prescription.stored_filename.lower()
+
+        if filename.endswith(".pdf"):
+            mimetype = "application/pdf"
+        elif filename.endswith((".jpg", ".jpeg")):
+            mimetype = "image/jpeg"
+        else:
+            mimetype = "image/png"
+
+        return send_file(
+            BytesIO(file_data),
+            mimetype=mimetype,
+            download_name=prescription.file_name,
+            as_attachment=False
+        )
+
+    except Exception:
+        return jsonify({"error": "Unable to retrieve prescription file"}), 500
 @app.route("/api/my-prescriptions", methods=["GET"])
 def get_my_prescriptions():
     if "user_id" not in session:
