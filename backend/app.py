@@ -22,7 +22,8 @@ if not os.environ.get("DATABASE_URL"):
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 app.config["UPLOAD_FOLDER"] = os.path.join(app.instance_path, "prescriptions")
 
-os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+if not os.environ.get("DATABASE_URL"):
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
 ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
 def allowed_file(filename):
