@@ -13,16 +13,17 @@ from database import db, User, Doctor, Appointment, Medicine, Order, Prescriptio
 
 app = Flask(__name__, instance_relative_config=True)
 
+from flask_cors import CORS
+
 CORS(
     app,
     resources={
-        r"/api/.*": {
+        r"/api/*": {
             "origins": [
-                "https://mediconnect-frontend-op28l2rt6-medi-connect12.vercel.app"
+                "https://mediconnect-frontend-gilt.vercel.app"
             ]
         }
-    },
-    supports_credentials=True
+    }
 )
 
 # Create database folder
