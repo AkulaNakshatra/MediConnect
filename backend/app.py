@@ -15,16 +15,19 @@ app = Flask(__name__, instance_relative_config=True)
 
 from flask_cors import CORS
 
+
 CORS(
     app,
     resources={
         r"/api/*": {
             "origins": [
-                "https://mediconnect-frontend-gilt.vercel.app"
+                "https://medi-connect-frontend-gilt.vercel.app"
             ]
         }
-    }
+    },
+    supports_credentials=True
 )
+
 
 # Create database folder
 if not os.environ.get("DATABASE_URL"):
