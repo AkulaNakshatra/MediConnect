@@ -21,13 +21,12 @@ CORS(
     resources={
         r"/api/*": {
             "origins": [
-                "https://medi-connect-frontend-gilt.vercel.app"
+                "https://mediconnect-frontend-gilt.vercel.app"
             ]
         }
     },
     supports_credentials=True
 )
-
 
 # Create database folder
 if not os.environ.get("DATABASE_URL"):
