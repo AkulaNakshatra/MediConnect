@@ -19,7 +19,7 @@ const write = (key, value) => {
     localStorage.setItem(key, JSON.stringify(value));
 };
 
-const API = "https://medi-connect-fa77l4hgs-medi-connect12.vercel.app/api";
+const API = "https://mediconnect-tsjs.onrender.com/api";
 function getCurrentUser() {
     try {
         return JSON.parse(
