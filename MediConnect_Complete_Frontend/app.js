@@ -500,16 +500,19 @@ async function bookAppointment(event) {
 // =====================================
 
 
+
 $("#signupForm")?.addEventListener("submit", async event => {
     event.preventDefault();
 
+    // Store form reference before async operations
+    const form = event.currentTarget;
+
     const data = Object.fromEntries(
-        new FormData(event.currentTarget)
+        new FormData(form)
     );
 
     const message = $("#authMessage");
 
-    // Clear old message
     if (message) {
         message.textContent = "Creating account...";
     }
@@ -531,7 +534,7 @@ $("#signupForm")?.addEventListener("submit", async event => {
                 message.textContent = "Registration successful!";
             }
 
-            event.currentTarget.reset();
+            form.reset();
 
         } else {
             if (message) {
@@ -548,6 +551,7 @@ $("#signupForm")?.addEventListener("submit", async event => {
         }
     }
 });
+
 
 
 // =====================================
